@@ -65,6 +65,18 @@ export const CORE_PINNED_SYMBOLS: SymbolTemplate[] = [
     keywords: ['sub', 'subscript', '下标'],
   },
   {
+    id: 'core-prime',
+    label: '撇号 ′',
+    labelZh: '撇号 (prime)',
+    labelEn: 'Prime (′)',
+    tooltipZh: '单撇号 / 一阶导数 / 角分 (^{\\prime})',
+    tooltipEn: 'Prime / 1st Derivative / Arcminute (^{\\prime})',
+    latex: String.raw`^{\prime}`,
+    wrapLatex: String.raw`{${SEL}}^{\prime}`,
+    previewLatex: String.raw`x^{\prime}`,
+    keywords: ['prime', "'", "^{\\prime}", '撇', '撇号', '导数', '一阶导数', '角分'],
+  },
+  {
     id: 'core-sqrt',
     label: '平方根',
     labelZh: '平方根',
@@ -189,6 +201,45 @@ export const CORE_PINNED_SYMBOLS: SymbolTemplate[] = [
     latex: String.raw`\ge `,
     previewLatex: String.raw`\ge`,
     keywords: ['ge', 'geq', '大于等于'],
+  },
+];
+
+const PRIME_GROUP_SYMBOLS: SymbolTemplate[] = [
+  {
+    id: 'prime-single',
+    label: '单撇 ′',
+    labelZh: '单撇号 (prime)',
+    labelEn: 'Prime (′)',
+    tooltipZh: '单撇号 / 一阶导数 / 变换坐标 / 角分',
+    tooltipEn: 'Prime / 1st Derivative / Arcminute',
+    latex: String.raw`^{\prime}`,
+    wrapLatex: String.raw`{${SEL}}^{\prime}`,
+    previewLatex: String.raw`x^{\prime}`,
+    keywords: ['prime', "'", '^{\\prime}', '撇', '撇号', '单撇', '导数', '一阶导数', '角分', '分', 'minute'],
+  },
+  {
+    id: 'prime-double',
+    label: '双撇 ″',
+    labelZh: '双撇号 (double prime)',
+    labelEn: 'Double Prime (″)',
+    tooltipZh: '双撇号 / 二阶导数 / 角秒',
+    tooltipEn: 'Double Prime / 2nd Derivative / Arcsecond',
+    latex: String.raw`^{\prime\prime}`,
+    wrapLatex: String.raw`{${SEL}}^{\prime\prime}`,
+    previewLatex: String.raw`x^{\prime\prime}`,
+    keywords: ['prime', 'dprime', 'double prime', "''", '^{\\prime\\prime}', '撇', '撇号', '双撇', '二阶导数', '角秒', '秒', 'second'],
+  },
+  {
+    id: 'prime-triple',
+    label: '三撇 ‴',
+    labelZh: '三撇号 (triple prime)',
+    labelEn: 'Triple Prime (‴)',
+    tooltipZh: '三撇号 / 三阶导数',
+    tooltipEn: 'Triple Prime / 3rd Derivative',
+    latex: String.raw`^{\prime\prime\prime}`,
+    wrapLatex: String.raw`{${SEL}}^{\prime\prime\prime}`,
+    previewLatex: String.raw`x^{\prime\prime\prime}`,
+    keywords: ['prime', 'trprime', 'triple prime', "'''", '^{\\prime\\prime\\prime}', '撇', '撇号', '三撇', '三阶导数'],
   },
 ];
 
@@ -637,6 +688,7 @@ export const PALETTE_CATEGORIES: SymbolCategory[] = [
         previewLatex: String.raw`\frac{\partial f}{\partial x}`,
         keywords: ['partial', 'derivative', '偏导数'],
       },
+      ...PRIME_GROUP_SYMBOLS,
       {
         id: 'lim-0',
         label: '极限 x→0',
@@ -775,7 +827,7 @@ export const PALETTE_CATEGORIES: SymbolCategory[] = [
         latex: String.raw`\placeholder{}'(\placeholder{})`,
         wrapLatex: String.raw`${SEL}^\prime`,
         previewLatex: String.raw`f'(x)`,
-        keywords: ['prime', 'f prime', '导数符号'],
+        keywords: ['prime', 'f prime', "'", '撇', '撇号', '导数符号'],
       },
       {
         id: 'eval-bar',
@@ -1297,6 +1349,7 @@ export const PALETTE_CATEGORIES: SymbolCategory[] = [
         previewLatex: String.raw`\ddot{x}`,
         keywords: ['ddot', 'second derivative', '二阶导数'],
       },
+      ...PRIME_GROUP_SYMBOLS,
       {
         id: 'tilde',
         label: 'tilde',

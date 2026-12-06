@@ -49,6 +49,7 @@ export const COMMAND_COMPLETIONS: readonly CommandCompletionItem[] = [
   { cmd: '\\lambda', insert: '\\lambda', hint: 'λ' },
   { cmd: '\\sigma', insert: '\\sigma', hint: 'σ' },
   { cmd: '\\infty', insert: '\\infty', hint: '∞' },
+  { cmd: '\\prime', insert: '^{\\prime}', hint: '′' },
   { cmd: '\\partial', insert: '\\partial', hint: '∂' },
   { cmd: '\\nabla', insert: '\\nabla', hint: '∇' },
   { cmd: '\\mathbb', insert: '\\mathbb{\\placeholder{}}', hint: 'ℝ, ℤ' },

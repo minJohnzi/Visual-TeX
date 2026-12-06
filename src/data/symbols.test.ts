@@ -22,7 +22,7 @@ describe('symbols catalog & classics', () => {
   });
 
   it('exposes Symbolab-style pinned core symbols and full-slot placeholders on multi-arg templates', () => {
-    expect(CORE_PINNED_SYMBOLS).toHaveLength(16);
+    expect(CORE_PINNED_SYMBOLS).toHaveLength(17);
     for (const sym of CORE_PINNED_SYMBOLS) {
       const previewHtml = renderSymbolPreviewHtml(sym.previewLatex ?? sym.latex);
       expect(previewHtml, `Pinned ${sym.id} failed KaTeX preview`).toContain('katex');
@@ -51,6 +51,55 @@ describe('symbols catalog & classics', () => {
         '\\placeholder{}'
       );
     }
+  });
+
+  it('includes single, double, and triple prime symbols in pinned bar, calculus, and accents with clean KaTeX rendering', async () => {
+    const corePrime = CORE_PINNED_SYMBOLS.find((s) => s.id === 'core-prime');
+    expect(corePrime).toBeDefined();
+    expect(corePrime?.latex).toBe('^{\\prime}');
+    expect(corePrime?.wrapLatex).toBe('{${SEL}}^{\\prime}');
+
+    const primeExpectations = [
+      { id: 'prime-single', latex: '^{\\prime}', wrapLatex: '{${SEL}}^{\\prime}' },
+      { id: 'prime-double', latex: '^{\\prime\\prime}', wrapLatex: '{${SEL}}^{\\prime\\prime}' },
+      {
+        id: 'prime-triple',
+        latex: '^{\\prime\\prime\\prime}',
+        wrapLatex: '{${SEL}}^{\\prime\\prime\\prime}',
+      },
+    ];
+
+    for (const categoryId of ['calculus', 'accents'] as const) {
+      const category = PALETTE_CATEGORIES.find((c) => c.id === categoryId);
+      expect(category).toBeDefined();
+      const first14Ids = category!.symbols.slice(0, 14).map((s) => s.id);
+
+      for (const expected of primeExpectations) {
+        expect(first14Ids, `${expected.id} should be visible in first 14 of ${categoryId}`).toContain(
+          expected.id
+        );
+        const sym = category!.symbols.find((s) => s.id === expected.id);
+        expect(sym?.latex).toBe(expected.latex);
+        expect(sym?.wrapLatex).toBe(expected.wrapLatex);
+
+        // Compile raw superscript prime, variable + prime, and wrapped expression in KaTeX
+        for (const expr of [
+          expected.latex,
+          `x${expected.latex}`,
+          expected.wrapLatex.replace('${SEL}', 'u+v'),
+        ]) {
+          const html = renderSymbolPreviewHtml(expr);
+          expect(html, `Expression ${expr} failed KaTeX`).toContain('katex');
+          expect(html, `Expression ${expr} emitted katex-error`).not.toContain('katex-error');
+        }
+      }
+    }
+
+    const { getCommandCompletionsAtCursor } = await import('../core/latex/shortcuts');
+    const completion = getCommandCompletionsAtCursor('x\\pr', 4);
+    expect(completion?.items.some((item) => item.cmd === '\\prime' && item.insert === '^{\\prime}')).toBe(
+      true
+    );
   });
 
   it('includes energyMomentum and compiles all classic formulas cleanly', () => {

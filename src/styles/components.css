@@ -238,7 +238,7 @@
 
 .palette-core-strip {
   display: grid;
-  grid-template-columns: repeat(16, minmax(0, 1fr));
+  grid-template-columns: repeat(17, minmax(0, 1fr));
   gap: 4px;
   padding-bottom: 5px;
   border-bottom: 1px dashed var(--border-subtle);
@@ -750,7 +750,7 @@
   }
 
   .palette-core-strip {
-    grid-template-columns: repeat(8, minmax(0, 1fr));
+    grid-template-columns: repeat(9, minmax(0, 1fr));
   }
 
   .symbol-btn.is-core-key,
@@ -826,7 +826,7 @@
   }
 
   .palette-core-strip {
-    grid-template-columns: repeat(8, minmax(0, 1fr));
+    grid-template-columns: repeat(9, minmax(0, 1fr));
     gap: 3px;
   }
 
